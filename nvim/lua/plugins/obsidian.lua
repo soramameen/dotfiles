@@ -18,7 +18,7 @@ return {
         workspaces = {
           {
             name = "mydream",
-            path = "/Users/nakajimasoraera/Library/Mobile Documents/iCloud~md~obsidian/Documents/mydream",
+            path = vim.fn.expand("~/Library/Mobile Documents/iCloud~md~obsidian/Documents/mydream"),
           },
         },
         new_notes_location = "notes_subdir",

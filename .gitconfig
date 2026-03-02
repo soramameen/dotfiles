@@ -5,6 +5,6 @@
 [user]
 	email = sorai.s.nakajima@gmail.com
 [ghq]
-  root = /Users/nakajimasoraera/dev
+  root = ~/dev
 [credential]
 	helper = osxkeychain

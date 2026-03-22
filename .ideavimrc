@@ -1,0 +1,45 @@
+" Leader key
+let mapleader = " "
+
+" Options
+set number
+set relativenumber
+set ignorecase
+set smartcase
+set clipboard=unnamedplus
+set incsearch
+set hlsearch
+
+" jj to exit insert mode
+imap jj <ESC>
+
+" H/L to move to beginning/end of line
+nmap H ^
+vmap H ^
+nmap L $
+vmap L $
+
+" Window split
+nmap <leader>| :vsplit<CR>
+nmap <leader>- :split<CR>
+
+" Window navigation
+nmap <C-h> <C-w>h
+nmap <C-j> <C-w>j
+nmap <C-k> <C-w>k
+nmap <C-l> <C-w>l
+
+" IdeaVim plugins
+set ideajoin
+set surround
+set commentary
+set NERDTree
+
+" IDE actions (IdeaVim specific equivalents)
+nmap <leader>ra :action GotoTest<CR>
+nmap <leader>ff :action GotoFile<CR>
+nmap <leader>fg :action FindInPath<CR>
+nmap <leader>e :NERDTreeToggle<CR>
+" これを .ideavimrc に入れておけば、共有中にサッと大きくできます
+nnoremap <Leader>= :action EditorIncreaseFontSize<CR>
+nnoremap <Leader>- :action EditorDecreaseFontSize<CR>

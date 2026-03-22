@@ -87,6 +87,11 @@ if [ -f "$DOTFILES_DIR/.tmux.conf" ]; then
   backup_and_link "$DOTFILES_DIR/.tmux.conf" "$HOME/.tmux.conf"
 fi
 
+# IdeaVim (RubyMine)
+if [ -f "$DOTFILES_DIR/.ideavimrc" ]; then
+  backup_and_link "$DOTFILES_DIR/.ideavimrc" "$HOME/.ideavimrc"
+fi
+
 # .gitconfig
 backup_and_link "$DOTFILES_DIR/.gitconfig" "$HOME/.gitconfig"
 

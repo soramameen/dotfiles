@@ -5,22 +5,23 @@ font-size = 18
 window-padding-x = 16
 window-padding-y = 16
 macos-titlebar-style = hidden
-background-opacity = 0.95
+background-opacity = 1
+# background-blur = 20
 ## Theme
-theme = tokyonight
+theme = TokyoNight Day
 ## Cursor
 cursor-style = block
 cursor-style-blink = true
 ## Mouse
 mouse-hide-while-typing = true
+mouse-scroll-multiplier = 0.25
 ## Keybinds
 keybind = cmd+k=scroll_page_lines:-1
 keybind = cmd+j=scroll_page_lines:1
-keybind = cmd+u=scroll_page_fractional:-0.5
-keybind = cmd+d=scroll_page_fractional:0.5
 keybind = cmd+n=new_window
 keybind = cmd+q=quit
 keybind = f11=toggle_fullscreen
 keybind = cmd+ctrl+f=toggle_fullscreen
+keybind = cmd+ctrl+t=toggle_background_opacity
 ## Shell
 shell-integration = zsh

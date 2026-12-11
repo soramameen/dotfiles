@@ -38,7 +38,7 @@ backup_and_link() {
 
   # シンボリックリンク作成
   echo "🔗 Linking $source -> $target"
-  ln -sf "$source" "$target"
+  ln -sfn "$source" "$target"
 }
 
 # .zshrc
@@ -94,6 +94,25 @@ fi
 
 # .gitconfig
 backup_and_link "$DOTFILES_DIR/.gitconfig" "$HOME/.gitconfig"
+
+# Herdr desktop: 自作 mod とそのキー
+if [ -d "$DOTFILES_DIR/herdr-app/mods" ]; then
+  HERDR_APP_HOME_DIR="$HOME/.config/herdr-app"
+  mkdir -p "$HERDR_APP_HOME_DIR/mods"
+  for mod in "$DOTFILES_DIR"/herdr-app/mods/*/; do
+    backup_and_link "${mod%/}" "$HERDR_APP_HOME_DIR/mods/$(basename "$mod")"
+  done
+
+  # keys.json は Herdr の既定キーを含むので丸ごと置かず、自分のキーだけ上書きで足す
+  keys="$HERDR_APP_HOME_DIR/keys.json"
+  if [ -f "$keys" ] && command -v jq >/dev/null; then
+    tmp=$(mktemp)
+    jq -s '.[0] * .[1]' "$keys" "$DOTFILES_DIR/herdr-app/keys.json" > "$tmp" && mv "$tmp" "$keys"
+    echo "⌨️  Merged herdr-app/keys.json into $keys"
+  else
+    echo "⚠️  Herdr を一度起動して keys.json を作ってから再実行すると、自分のキーが割り当たります（jq も必要）"
+  fi
+fi
 
 echo "✅ Dotfiles installed!"
 echo "📦 Backups saved to: $BACKUP_DIR"

@@ -1,0 +1,9 @@
+{
+  "global": {
+    "cmd-shift-enter": "mod.open:focus-toggle",
+    "cmd-alt-h": "pane.go:left",
+    "cmd-alt-j": "pane.go:down",
+    "cmd-alt-k": "pane.go:up",
+    "cmd-alt-l": "pane.go:right"
+  }
+}
